@@ -1,0 +1,40 @@
+# Written by ktiro template render and update. Do not edit by hand.
+apiVersion: ktiro.bitwisemedia.uk/v1alpha1
+kind: TemplateLock
+templates:
+  - name: agents
+    version: 0.0.0-dev
+    digest: sha256:bb2641bfa1384b3588a0b9927daca9e293a6f2648f4722a5fce2f076215215cd
+    source: dir:ktiro/templates/agents
+    inputs:
+      gateway:
+        audience: ktiro-llm.bitwise-media-group
+        url: http://ktiro-llm.ktiro-gateway.svc.cluster.local/anthropic
+      license:
+        holder: Bitwise Media Group Ltd.
+        spdx: MIT
+        year: 2026
+      models:
+        deep: claude-opus-5-5
+        standard: claude-sonnet-5-5
+      namespace: ktiro-tenant-bitwise-media-group
+      runtime:
+        snapshots: s3://ate-snapshots/ktiro-tenant-bitwise-media-group/
+        workerPool: ktiro-default
+      skills:
+        oci: ghcr.io/bitwise-media-group/ktiro-agents-skills@sha256:0000000000000000000000000000000000000000000000000000000000000000
+      tenant:
+        name: bitwise-media-group
+        org: bitwise-media-group
+      toolchain:
+        ref: v4.2.0
+      tools:
+        audience: ktiro-tools.bitwise-media-group
+        url: http://ktiro-tools.ktiro-gateway.svc.cluster.local/mcp
+      workflows:
+        ref: v8.5.0
+        sha: 8227860743622e23d8ed2bc059841bedac2e668f
+      workspace:
+        audience: ktiro-workspace.bitwise-media-group
+        origin: http://ktiro-workspace.ktiro-gateway.svc.cluster.local
+    inputsHash: sha256:ee7a0d91ef252803c6398a284f85c38b9e8d1ff27b48f5191d736cc3f1a1b039

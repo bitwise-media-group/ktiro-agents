@@ -1,0 +1,55 @@
+# Copyright 2026 Bitwise Media Group Ltd.
+# SPDX-License-Identifier: MIT
+#
+# The runtime every agent shares: one claude Harness on the tenant's Substrate
+# WorkerPool, and one ModelConfig per agent class.
+#
+# Neither ModelConfig carries a credential. The baseUrl is the ktiro-owned
+# agentgateway, which holds every provider credential; actorJwt makes kagent's
+# egress gateway mint a per-session token for the tenant's audience and inject
+# it, so the actor never sees it. agentgateway checks the token against
+# Substrate's JWKS and refuses another tenant's audience.
+---
+apiVersion: api.kagent.dev/v1alpha3
+kind: Harness
+metadata:
+  name: ktiro-claude
+spec:
+  claude: {}
+  substrate:
+    workerPoolRef:
+      name: "ktiro-default"
+    snapshotPolicy:
+      location: "s3://ate-snapshots/ktiro-tenant-bitwise-media-group/"
+---
+# The orchestrator, definer, planner, engineering, review, security and
+# process agents.
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: ktiro-deep
+spec:
+  provider: Anthropic
+  model: "claude-opus-5-5"
+  anthropic:
+    # Claude Code appends /v1/messages.
+    baseUrl: "http://ktiro-llm.ktiro-gateway.svc.cluster.local/anthropic"
+  actorJwt:
+    audiences: ["ktiro-llm.bitwise-media-group"]
+    # kagent's minimum: a captured token is a bearer token until it expires,
+    # and Substrate refreshes tokens itself, so the short life costs nothing.
+    expirationSeconds: 300
+---
+# The operations and knowledge agents.
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: ktiro-standard
+spec:
+  provider: Anthropic
+  model: "claude-sonnet-5-5"
+  anthropic:
+    baseUrl: "http://ktiro-llm.ktiro-gateway.svc.cluster.local/anthropic"
+  actorJwt:
+    audiences: ["ktiro-llm.bitwise-media-group"]
+    expirationSeconds: 300

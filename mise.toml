@@ -1,0 +1,20 @@
+# Copyright 2026 Bitwise Media Group Ltd.
+# SPDX-License-Identifier: MIT
+#
+# bitwise-media-group/ktiro-agents consumes the shared toolchain
+# (bitwise-media-group/toolchain) as the .mise/ submodule. mise loads its
+# config.toml natively as .mise/config.toml, and this file selects the task
+# files. The repository is manifests and Markdown with nothing to build or
+# test, so it takes the common task set and no archetype: lint covers the
+# kustomization (kubescape), the prompts and skills (bun fmt and
+# markdownlint), license headers and the workflows. The Makefile is a thin
+# forwarder.
+#
+# Rendered from ktiro's agents template (.ktiro/template.lock).
+
+[vars]
+# The copyright holder `mise run license` stamps into new files.
+license_holder = "Bitwise Media Group Ltd."
+
+[task_config]
+includes = [".mise/common/tasks.toml"]

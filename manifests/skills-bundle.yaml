@@ -1,0 +1,17 @@
+# Copyright 2026 Bitwise Media Group Ltd.
+# SPDX-License-Identifier: MIT
+#
+# The one place the skills bundle's digest lives. kustomize copies data.oci
+# into every AgentTemplate's skill sources (the root kustomization's
+# replacements) and drops this ConfigMap from the output (local-config), so it
+# never reaches the cluster. kagent accepts only digest-pinned OCI skill
+# sources. The skills build pushes skills/ as one image and bumps the digest
+# here; the template seeds it from the skills.oci input.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: skills-bundle
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  oci: "ghcr.io/bitwise-media-group/ktiro-agents-skills@sha256:0000000000000000000000000000000000000000000000000000000000000000"
