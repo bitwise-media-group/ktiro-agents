@@ -3,9 +3,9 @@ apiVersion: ktiro.bitwisemedia.uk/v1alpha1
 kind: TemplateLock
 templates:
   - name: agents
-    version: 0.0.0-dev
-    digest: sha256:bb2641bfa1384b3588a0b9927daca9e293a6f2648f4722a5fce2f076215215cd
-    source: dir:ktiro/templates/agents
+    version: 0.0.0
+    digest: sha256:71590a99d4563a91e541c75cf12d3300830e359f764346fde8b9caf1c44f6f51
+    source: dir:../ktiro/templates/agents
     inputs:
       gateway:
         audience: ktiro-llm.bitwise-media-group
