@@ -3,9 +3,13 @@ apiVersion: ktiro.bitwisemedia.uk/v1alpha1
 kind: TemplateLock
 templates:
   - name: agents
-    version: 0.0.0
-    digest: sha256:71590a99d4563a91e541c75cf12d3300830e359f764346fde8b9caf1c44f6f51
-    source: dir:../ktiro/templates/agents
+    version: 0.1.1-edge.20261129031347.g220ffbe
+    digest: sha256:c8b44b74262d325b4297af4d6e67eb6ca6326b1b686658334012317c526c558b
+    source: oci://us-central1-docker.pkg.dev/o-foundation-7e43/platform/templates/agents
+    channel: edge
+    trust:
+      identityRegexp: ^https://github\.com/bitwise-media-group/ktiro/\.github/workflows/release\.yaml@refs/heads/main$
+      issuer: https://token.actions.githubusercontent.com
     inputs:
       gateway:
         audience: ktiro-llm.bitwise-media-group
